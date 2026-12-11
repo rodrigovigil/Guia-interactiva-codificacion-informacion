@@ -1,0 +1,413 @@
+Sistemas de Numeración y
+Codificación de la Información.
+Arquitectura de Computadoras
+UTN FRRe. 
+Ing. Rodrigo Vigil
+
+SISTEMAS DE NUMERACIÓN
+Teorema Fundamental de la Numeración
+Este teorema establece la forma general de construir números en un sistema de numeración posicional. Primero estableceremos unas definiciones básicas:
+N : número válido en el sistema de numeración.
+b : base del sistema de numeración. Número de símbolos permitidos en el sistema.
+di : un símbolo cualquiera de los permitidos en el sistema de numeración.
+n : número de dígitos de la parte entera.
+, : coma fraccionaria. Símbolo utilizado para separar la parte entera de un número de su parte fraccionaria.
+k : número de dígitos de la parte decimal.
+La fórmula general para construir un número N, con un número finito de decimales, en un sistema de numeración posicional de base b es la siguiente:
+
+El valor total del número será la suma de cada dígito multiplicado por la potencia de la base  correspondiente a la posición que ocupa en el número.
+Esta representación posibilita la realización de sencillos algoritmos para la ejecución de operaciones aritméticas.
+
+De cualquier base a Decimal   : descomposición en factores usando la base que esta el número.
+De Decimal a cualquier otra base  : divisiones sucesivas usando la base que deseamos pasar.
+De Base N a base M (cualquier base distinta de la decimal, a cualquier base )
+Pasaje Directo : Para bases que están relacionadas binario-octal-hexa. B a la k
+CAMBIOS DE BASE
+
+De cualquier base a Decimal   : descomposición en factores usando la base que está el número
+3D4BF (16  =   3.164+D.163+4.162+B.161+F.160  = 196608+53248+1024+176+15 =  251071(10
+	
+1101101 (2  =    1.26+1.25+0.24+1.23+1.22+0.21+1.20 = 64+32+8+4+1 =  109(10
+
+34421 (5  =
+
+CAMBIOS DE BASE
+
+De Decimal a cualquier otra base  : divisiones sucesivas usando la base que deseamos pasar.
+38 (10  =  (a Octal)   38/8 = 4 R=6  ⇒  46(8
+	  
+ (a Binario)   	38/2 = 19 R=0
+			       		19/2 =  9  R=1
+			 	       9/2 =  4  R=1
+			   		4/2 =  2  R=0
+				       2/2 =  1  R=0	⇒  100110(2
+ 
+
+
+CAMBIOS DE BASE
+
+De Base N a base M (cualquier base distinta de la decimal, a cualquier base )
+1101101 (2  de base 2 a base 7
+
+Paso 1 . Pasar a decimal:
+
+1101101 (2 =    1.26+1.25+0.24+1.23+1.22+0.21+1.20 = 64+32+8+4+1 =  109(10
+
+Paso 2 . Pasar de decimal a base 7.
+
+109 (10  =     109/7 = 15 R=4
+    15/7 =  2  R=1  ⇒  214(7
+ 
+
+
+CAMBIOS DE BASE
+
+Pasaje Directo : Para bases que están relacionadas binario-octal-hexa. B a la k
+3D59 (16  
+
+A base 2. Cada digito Hexa representa 4 digitos binarios . 24 =16
+0011 1101 0101 1001
+
+A base 4. Cada digito Hexa representa 2 digitos binarios . 42 =16
+	03 31 11 21
+ 
+
+
+CAMBIOS DE BASE
+
+Pasaje Directo : Para bases que están relacionadas binario-octal-hexa. B a la k
+0011110101011001 (2  
+
+A base 4. Cada 2 digitos binario representa 1 digito cuaternario . 22 =4
+00 11 11 01 01 01 10 01 (2  	03311121(4
+
+A base 8. Cada 3 digitos binario representa 1 digito octal . 23 =8
+0 011 110 101 011 001 (2  	036531(8
+
+A base 16. Cada 4 digitos binario representa 1 digito Hexa . 24 =16
+0011 1101 0101 1001 (2  	3D59(16
+
+ 
+
+
+CAMBIOS DE BASE
+
+Ejercicios:
+ Sistema de Numeración
+Convierta a su forma binaria. 
+43027 (8				
+A3CBEFD (16   
+356 (10
+526(7 	= 
+38(10  =>  100110    
+
+Convierta a la forma octal.
+1001101.01100001 (2
+1F4 (16
+
+Convierta  a forma hexadecimal.
+15321  (10
+100101100 (2
+
+Sean los símbolos 1011, leer dicha información en binario, en octal y en base 5, diciendo en cada caso cuál es el equivalente decimal.
+Convierta a forma decimal.
+3D4BF (16  
+3E8.ABF (16
+
+Convierta a la forma binaria aplicando pasaje directo.
+3D59 (16 
+7BA3.BC  (16
+3D59 (16 
+5274  (8
+3614 (8
+
+Convertir : 
+el número decimal 7820 a octal, binario,  Hex, y a su equivalente en base 5.     
+
+Ejercicios:
+ Sistema de Numeración
+Base 2
+Base 6
+Base 8
+Base 10
+Base 16
+1101101
+521
+164
+293
+7A
+115(7) + 14(7) = 132(7)
+F3(16) - 73(16) = 80(16)
+110101(2) + 1001(2) = 100111(2) 
+
+Codificación de la Información.
+2.1. Codificación de la información numérica.
+2.1.1 Códigos ponderados.
+2.1.2 Códigos no ponderados.
+2.2. Codificación de la información no numérica.
+2.2.1. Codificación de los caracteres.
+2.2.2 codificación de las instrucciones.
+
+Codificación de la Información numérica.
+Un proceso fundamental en la codificación binaria es determinar la cantidad de BITS necesarios para representar  información. De manera que podamos identificar una entre varias posibles.
+¿Cuántos bits necesitamos para representar los 10 símbolos del sistema decimal de numeración?
+I = log210 = log1010/log102=3.32… => 4bits
+
+Códigos numéricos para dígitos decimales
+Dígito
+Decimal
+B.C.D
+(8421)
+(2421)
+A I K E N (2421)
+Exceso
+de  tres
+8 4 -2 -1
+Código
+de Gray
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+Códigos numéricos para dígitos decimales
+Códigos numéricos para dígitos decimales
+
+Códigos numéricos para dígitos decimales
+0101(2=??(10=... 1*22+0*21+1*20=4+1=5
+Códigos numéricos para dígitos decimales
+Auto- complementarios 
+
+Códigos numéricos para dígitos decimales
+AIKEN - Particularidades
+
+Gray
+1 digito binario, puedo codificar 2 valores [0, 1]
+2 dígitos binarios, puedo codificar 4 valores [00, 01, 10, 11]
+3 digitos (n=3) => 2n valores.
+
+
+0…
+1…
+2
+3
+4
+5
+6
+7
+8
+000
+001
+011
+010
+110
+111
+101
+100
+
+70922(10 =
+0100
+0000
+1101
+0011
+0011
+12345(10 =
+68284(10 =
+95135(10 =
+35746(10 =
+87453(10 =
+25846(10 =
+
+Codificación de la información no numérica
+Condiciones que se imponen para la codificación de caracteres
+I) La representación debe englobar a las cifras en una de las formas descriptas (BCD, 2421, etc.) y permitir distinguir las cifras rápidamente de los otros caracteres.
+II) La representación debe permitir añadir nuevos caracteres específicos para una aplicación determinada.
+
+
+CARACTERES
+CARÁCTER → cantidad de bits necesarios para representar los símbolos del alfabeto (letras, cifras, signos de puntuación, etc.)
+Para representar tenemos:
+ASCII(American Standard Code for Information Interchange) → 7 bits
+EBCDIC(Extended Binary Coded Decimal Interchange Code) → 8 bits
+zona
+digito
+BCD
+4 bits
+3/4 bits
+El concepto de carácter aparece como la cantidad de BITS necesarios para representar los diferentes símbolos del alfabeto. De acuerdo al código utilizado cada carácter puede codificarse con un número variable de BITS, pero dentro de un sistema todos los caracteres se representan con el mismo número de bits.
+ASCII: Código Estándar estadounidense para el Intercambio de Información
+EBCDIC: Código de intercambio decimal de código binario extendido
+Posteriormente la ANSI (Instituto Nacional Norteamericano de Normas) definió un nuevo ASCII (que se mantiene como norma) de 7 bits. Esta nueva definición permite codificar 128 caracteres; haciéndolo más apto, fundamentalmente para la transmisión donde parte de los “caracteres” codifican funciones de control. El código EBCDIC creado por IBM utiliza 8 bits para representar cada caracter.
+
+ASCII
+
+EBCDIC
+
+EBCDIC (información numérica)
+Los datos numéricos codificados en EBCDIC con zona, no se pueden operar aritméticamente. Necesitamos eliminar la parte correspondiente a la ZONA de cada byte. Esta operación se llama empaque y la información resultante, información empacada (empaquetada) o decimal sin zona. Los datos numéricos con zona se denominan información desempacada o zoneada.
+
+Caracteres
+EBCDIC
+ASCII
+Zoneado
+Empaquetado
+HEXA
+OCTAL
+U.T.N. F.R.Re.
+NO 
+Arquitectura
+Computadoras
+8/17/2002
+user
+-1298
++100,001
+
+Caracteres
+EBCDIC
+ASCII
+Zoneado
+Empaquetado
+HEXA
+OCTAL
+4D40D5F1405D
+F3F2F7D3
++7423
+     7423C
+    63346D
+40126
+F4F0F1F2F6
+40126F
+3430313236
+062063065060
+124145162155151156145
+
+Códigos Redundantes = Manejo de Errores	
+Códigos Detectores
+Bit de Paridad
+Códigos Auto-correctores (detectar y corregir)
+Entrelazados
+Codificación por Hamming
+
+Control de Paridad: Paridad Par/Impar
+Mensaje
+Par 1
+Par de 0
+01101000 
+01101100
+01101111
+01100001
+
+Paridad Entrelazada
+h
+o
+l
+a
+H
+V
+
+        h    o     l    a     (ascii)
+      68  6F  6C  61
+0
+
+0
+0
+0
+0
+1
+1
+1
+1
+0
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+1
+1
+1
+0
+1
+0
+1
+1
+0
+0
+0
+1
+0
+0
+1
+0
+1
+0
+1
+0
+1
+0
+0
+1
+0
+PH
+PV
+PH
+PV
+0
+
+0
+0
+0
+0
+1
+1
+1
+1
+0
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+1
+1
+1
+0
+1
+0
+1
+1
+0
+0
+0
+1
+0
+0
+1
+0
+1
+0
+1
+0
+1
+0
+0
+1
+0
+Paridad entrelazada
+

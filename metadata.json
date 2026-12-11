@@ -1,0 +1,6 @@
+{
+  "name": "Guía Interactiva de Codificación de la Información - UTN FRRe",
+  "description": "Aplicación académica teórico-práctica de Arquitectura de Computadoras basada en la Guía de Autoestudio UTN FRRe sobre codificación numérica, alfanumérica y detección/corrección de errores (Hamming y Paridad Entrelazada).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

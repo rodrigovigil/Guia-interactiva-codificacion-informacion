@@ -1,0 +1,576 @@
+HAMMING
+...110101
+...11P3010P21P1P0
+Arquitectura de Computadoras
+
+Hamming: Codificación
+Código Detector y Corrector de errores de 1 Bit
+Determinar cantidad de bits de paridad según cantidad de bits de información.  INFORMACION + PARIDAD = MENSAJE
+Ubicar bits de información en posiciones dentro del mensaje, dejar en blanco posiciones de bits de paridad.
+Determinar valor de los bits de paridad según las posiciones que controla cada uno, ubicándolos en posiciones correspondiente.
+Armar mensaje y enviar a destinatario.
+
+Hamming:  Codificación
+Determinar cantidad de bits de paridad según cantidad de bits de información
+Si se desea enviar  i bits de información
+Se Agregan p bits de paridad 
+Relación entre p e i dada por inecuación: 
+
+Generando un mensaje de i+p=n bits. 
+Por ejemplo: Si deseamos transmitir la información 1101
+             Con i=4 => p=3, =7
+2p>= i+p+1
+
+Hamming: Codificación
+Ubicar bits de información en posiciones dentro del mensaje
+Todos los bits cuya posición es potencia de dos se utilizan como bits de paridad (posiciones 1 para p0, 2 para p1, 4 para p2, 8 para p3, 16 para p4, etc.)
+Los bits del resto de posiciones son utilizados como bits de datos (posiciones 3 para I1, 5 para I2, 6 para I3, 7 para I4, 9 para I5, 10 para I6,etc). 
+Info+paridad
+0
+1
+1
+0
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+
+Hamming: Codificación (0110)
+Determinar valor de los bits de paridad según las posiciones que controla cada uno
+Cada bit de paridad se obtiene calculando la paridad de alguno de los bits de datos.
+Regla general para la posición n es: salta n-1 bits, comprueba n bits, salta n bits, comprueba n bits.
+
+P0:Posición 1: salta 0, comprueba 1, salta 1, comprueba 1, etc.
+P1:Posición 2: salta 1, comprueba 2, salta 2, comprueba 2, etc. 
+P2:Posición 4: salta 3, comprueba 4, salta 4, comprueba 4, etc.
+
+Tambien, se corresponde a los unos 	que aparecen dentro de un
+tabla binaria.
+
+Hamming: Codificación (0110)
+Determinar valor de los bits de paridad según las posiciones que controla cada uno
+P0 = 1, 3, 5, 7, etc.
+P1 = 2, 3, 6, 7, etc
+P2 = 4, 5, 6, 7, etc
+
+Como cada bit de paridad se controla a si mismo (valor a determinar) tomará valor de paridad par entre los bits i que este controla.
+
+P0 = _, 0, 1, 0 = 1
+P1 = _, 0, 1, 0 = 1
+P2 = _, 1, 1, 0 = 0
+
+I+P
+0
+1
+1
+0
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+
+Hamming: Codificación (0110)
+Determinar valor de los bits de paridad según las posiciones que controla cada uno
+P0 = _, 0, 1, 0 = 1
+P1 = _, 0, 1, 0 = 1
+P2 = _, 1, 1, 0 = 0
+
+I+P
+0
+1
+1
+0
+0
+1
+1
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+Mensaje = 0110011
+
+Hamming: Codificación
+0
+1
+1
+0
+1
+0
+0
+1
+i8
+i7
+i6
+i5
+p3
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Determinar el mensaje para la siguiente información
+
+01101001
+
+Hamming: Decodificación
+
+Hamming: Decodificación
+Código Detector y Corrector errores de 1 Bit
+Tomar el mensaje recibido y separar los bits de paridad e información.
+Determinar qué posiciones controla cada bit de paridad.
+Calcular el valor de los bits de paridad con los bits de información y paridad.
+Determinar la posición del error (si existe) y corregirlo
+Extraer los bits de información , descartando los bits de paridad.
+
+Hamming: Decodificación (0110)
+Tomar el mensaje recibido y separar los bits de paridad e información.
+Se recibe el mensaje e indican las posiciones donde se ubican bits de paridad (potencia de 2) e información.
+
+Mensaje
+0
+1
+1
+0
+0
+1
+1
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+Mensaje = 0110011
+
+Hamming: Decodificación (0110)
+Determinar y Calcular el valor de los bits de paridad 
+Conocemos las posiciones que controla cada bit de paridad:
+P0 = 1, 3, 5, 7, etc.
+P1 = 2, 3, 6, 7, etc
+P2 = 4, 5, 6, 7, etc
+
+Calculamos la paridad de cada bit, incluyendo su propio valor: 
+P0 = 1, 0, 1, 0 = 0
+P1 = 1, 0, 1, 0 = 0
+P2 = 0, 1, 1, 0 = 0
+
+I+P
+0
+1
+1
+0
+0
+1
+1
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+El número resultante,leyendo de abajo hacia arriba (P2P1P0) indica la posición del error.
+Si el valor es 0 indica que NO hay error!
+
+Hamming: Decodificación (0110)
+Extraer los bits de información , descartando los bits de paridad.
+P0 = 1, 0, 1, 0 = 0
+P1 = 1, 0, 1, 0 = 0
+P2 = 0, 1, 1, 0 = 0
+
+
+I+P
+0
+1
+1
+0
+0
+1
+1
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+Información = 0110
+
+Hamming: Decodificación (0110) CON ERROR
+Tomar el mensaje recibido y separar los bits de paridad e información.
+Se recibe el mensaje e indican las posiciones donde se ubican bits de paridad (potencia de 2) e información.
+
+Mensaje
+0
+1
+1
+0
+1
+1
+1
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+Mensaje = 0110111
+
+Hamming: Decodificación (0110) CON ERROR
+Determinar y Calcular el valor de los bits de paridad 
+Conocemos las posiciones que controla cada bit de paridad:
+P0 = 1, 3, 5, 7, etc.
+P1 = 2, 3, 6, 7, etc
+P2 = 4, 5, 6, 7, etc
+
+Calculamos la paridad de cada bit, incluyendo su propio valor: 
+P0 = 1, 1, 1, 0 = 1
+P1 = 1, 1, 1, 0 = 1
+P2 = 0, 1, 1, 0 = 0
+
+I+P
+0
+1
+1
+0
+1
+1
+1
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+El número resultante,leyendo de abajo hacia arriba (P2P1P0) indica la posición del error.
+El valor es 011 indica que hay error en la poscion 3 !
+
+Hamming: Decodificación (0110) CON ERROR
+Extraer los bits de información , descartando los bits de paridad.
+P0 = 1, 1, 1, 0 = 1
+P1 = 1, 1, 1, 0 = 1
+P2 = 0, 1, 1, 0 = 0
+
+
+I+P
+0
+1
+1
+0
+1/0
+1
+1
+Bits
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+Posicion
+7
+6
+5
+4
+3
+2
+1
+Información = 0110
+
+
+Hamming: Decodificación (011001001101)
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+i8
+i7
+i6
+i5
+p3
+i4
+i3
+i2
+p2
+i1
+p1   
+po  
+0
+1
+1
+0
+0
+1
+0
+0
+1
+1
+0
+1
+
+Mensaje en Hamming: 100010010001011
+1
+0
+0
+0
+1/0
+0
+0
+1
+0
+0
+0
+1
+0
+1
+1
+15
+14
+13
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+i10
+i9
+i8
+i7
+i6
+i5
+i4
+p3
+i3
+i2
+i1
+p2
+i0
+p1
+p0
+p0=1,3,5,7,9,11,13,15 =>	[1,0,0,0,0,1/0,0,1=1/0]
+p1=2,3,6,7,10,11,14,15 =>	[1,0,0,0,0,1/0,0,1=1/0]
+p2=4,5,6,7,12,13,14,15 =>	[1,0,0,0,0,0,0,1=0]
+p3=8,9,10,11,12,13,14,15 =>	[1,0,0,1/0,0,0,0,1=1/0]
+p3,p2,p1,p0=1,0,1,1=11
+Mensaje Corregido: 100000010001011
+Informacion: 0,1,0,0,-0,0,0,0,0,0,0,0 (11 bits)
+BCD = 400
+GRAY = 700
+
+Codifique la siguiente información utilizando metodo de Hamming: 
+i8
+i7
+i6
+i5
+i4
+p3
+i3
+i2
+i1
+p2
+i0
+p1
+p0
+011010001
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+101010101
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+100000010
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+111100010
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+111000111
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+Verifique si los siguientes mensajes codificados según el método de HAMMING, son correctos. En caso de que exista error corregirlo
+Posición Error
+Mensaje Corregido
+100010010001011
+ 
+ 
+011001101100110
+ 
+ 
+000001111000000
+ 
+ 
+110011001100110
+ 
+ 
+001111110001111
+ 
+ 

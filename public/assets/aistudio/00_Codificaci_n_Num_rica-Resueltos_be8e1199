@@ -1,0 +1,147 @@
+Resolución Ejercicios
+Sistemas de Numeración.
+Arquitectura de Computadoras
+UTN FRRe. 
+Ing. Rodrigo Vigil
+
+Ejercicios:
+ Sistema de Numeración
+Convierta a su forma binaria. 
+43027 (8				
+A3CBEFD (16   
+356 (10
+526(7 	= 
+38(10  =>  100110    
+
+Convierta a la forma octal.
+1001101.01100001 (2
+1F4 (16
+
+Convierta  a forma hexadecimal.
+15321  (10
+100101100 (2
+
+Sean los símbolos 1011, leer dicha información en binario, en octal y en base 5, diciendo en cada caso cuál es el equivalente decimal.
+Convierta a forma decimal.
+3D4BF (16  
+3E8.ABF (16
+
+Convierta a la forma binaria aplicando pasaje directo.
+3D59 (16 
+7BA3.BC  (16
+3D59 (16 
+5274  (8
+3614 (8
+
+Convertir : 
+el número decimal 7820 a octal, binario,  Hex, y a su equivalente en base 5.     
+
+De cualquier base a Decimal   : descomposición en factores usando la base que está el número
+1)Separamos cada uno de los dígitos del número que tenemos en la base inicial, así podemos representarlo como una suma de potencias de la base original.
+
+3D4BF (16  =   3.164 + D.163 + 4.162 + B.161 + F.160   
+
+  = 196608+53248+1024+176+15 =  251071(10
+
+CAMBIOS DE BASE
+A = 10
+B = 11
+C = 12
+D = 13
+E = 14
+F = 15
+
+De Decimal a cualquier otra base  : divisiones sucesivas usando la base que deseamos pasar.
+38 (10  =  (a Octal)   38/8 = 4 R=6  ⇒  46(8
+	  
+(a Binario)   	38/2 = 19 R=0
+			       		19/2 =  9  R=1
+			 	       9/2 =  4  R=1
+			   		4/2 =  2  R=0
+				       2/2 =  1  R=0	⇒  100110(2
+ 
+
+
+CAMBIOS DE BASE
+38
+2
+19
+2
+9
+2
+4
+2
+2
+2
+1
+0
+1
+1
+0
+0
+
+De Decimal a cualquier otra base  : divisiones sucesivas usando la base que deseamos pasar.
+15321 (10  =  (a Hexa)   15321/16 = 957 R = 9
+					    957/16 = 59   R = D
+     59/16  = 3     R = B 
+                                      ⇒  3BD9(16
+	  
+
+
+CAMBIOS DE BASE
+15321
+16
+957
+16
+59
+16
+3
+9
+D
+B
+
+De Base N a base M (cualquier base distinta de la decimal, a cualquier base )
+1101101 (2  de base 2 a base 7
+
+Paso 1 . Pasar a decimal:
+
+1101101 (2 =    1.26+1.25+0.24+1.23+1.22+0.21+1.20 = 64+32+8+4+1 =  109(10
+
+Paso 2 . Pasar de decimal a base 7.
+
+109 (10  =     109/7 = 15 R=4
+    15/7 =  2  R=1  ⇒  214(7
+ 
+
+
+CAMBIOS DE BASE
+
+Pasaje Directo : Para bases que están relacionadas binario-octal-hexa. B a la k
+3D59 (16  
+
+A base 2. Cada digito Hexa representa 4 digitos binarios . 24 =16
+0011 1101 0101 1001
+
+A base 4. Cada digito Hexa representa 2 digitos binarios . 42 =16
+	03 31 11 21
+ 
+
+
+CAMBIOS DE BASE
+
+Pasaje Directo : Para bases que están relacionadas binario-octal-hexa. B a la k
+0011110101011001 (2  
+
+A base 4. Cada 2 digitos binario representa 1 digito cuaternario . 22 =4
+00 11 11 01 01 01 10 01 (2  	03311121(4
+
+A base 8. Cada 3 digitos binario representa 1 digito octal . 23 =8
+0 011 110 101 011 001 (2  	036531(8
+
+A base 16. Cada 4 digitos binario representa 1 digito Hexa . 24 =16
+0011 1101 0101 1001 (2  	3D59(16
+
+ 
+
+
+CAMBIOS DE BASE
