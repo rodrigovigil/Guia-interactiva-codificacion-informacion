@@ -94,7 +94,7 @@ export default function App() {
             Desarrollado con AI Studio por Ing. Rodrigo Vigil
           </p>
           <p className="text-slate-500">
-            Universidad Tecnológica Nacional • Facultad Regional Resistencia (UTN FRRe) • Ciclo Lectivo 2025
+            Universidad Tecnológica Nacional • Facultad Regional Resistencia (UTN FRRe) *
           </p>
         </div>
       </footer>
