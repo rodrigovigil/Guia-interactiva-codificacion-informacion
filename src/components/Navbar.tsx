@@ -27,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, totalPo
             <div>
               <div className="flex items-center space-x-2">
                 <span className="text-xs font-semibold px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded-full border border-blue-500/30">
-                  UTN FRRe - 2025
+                  UTN FRRe
                 </span>
                 <span className="text-xs text-slate-400">Arquitectura de Computadoras</span>
               </div>
