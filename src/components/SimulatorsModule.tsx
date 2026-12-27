@@ -30,7 +30,7 @@ export const SimulatorsModule: React.FC = () => {
   const [binaryDecodeInput, setBinaryDecodeInput] = useState<string>('001101000101');
 
   // ASCII & EBCDIC coder state
-  const [textInput, setTextInput] = useState<string>('F.B.I.');
+  const [textInput, setTextInput] = useState<string>('U.T.N.');
   const [decodeFormat, setDecodeFormat] = useState<'hex' | 'bin' | 'oct' | 'dec'>('hex');
   const [asciiDecodeInput, setAsciiDecodeInput] = useState<string>('46 2E 42 2E 49');
 
