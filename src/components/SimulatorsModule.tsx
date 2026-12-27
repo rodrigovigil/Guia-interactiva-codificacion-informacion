@@ -32,7 +32,7 @@ export const SimulatorsModule: React.FC = () => {
   // ASCII & EBCDIC coder state
   const [textInput, setTextInput] = useState<string>('U.T.N.');
   const [decodeFormat, setDecodeFormat] = useState<'hex' | 'bin' | 'oct' | 'dec'>('hex');
-  const [asciiDecodeInput, setAsciiDecodeInput] = useState<string>('46 2E 42 2E 49');
+  const [asciiDecodeInput, setAsciiDecodeInput] = useState<string>('55 54 4e 20 46 52 52 65 2e');
 
   // Hamming state
   const [hammingMode, setHammingMode] = useState<'4bit' | '8bit'>('4bit');
