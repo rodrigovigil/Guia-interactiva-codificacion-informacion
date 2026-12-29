@@ -17,8 +17,8 @@ Concepto de Bits y potencias de 2 (
 - Conversor ASCII & EBCDIC (Codificación y Decodificación):
 -- Traduce texto a EBCDIC mediante una tabla de conversión precisa.
 -- Decodificador: Convierte códigos ASCII ingresados en formatos Hexadecimal, Binario, Octal o Decimal de vuelta a texto con explicación detallada.
-- Simulador de Código de Hamming (4 bits y 8 bits / Byte):
-Soporta mensajes de 4 bits () y 8 bits / Byte () con bits de paridad según la Nota IV de la guía.
+- Simulador de Código de Hamming (4, 8 y 16 bits):
+Soporta mensajes de 4 bits (7 bits codificados), 8 bits (12 bits codificados) y 16 bits (21 bits codificados), con cálculo de paridad y corrección de errores de un bit.
 Permite simular errores en cualquier posición del mensaje y calcula automáticamente los síndromes mediante operadores XOR para lograr la autocorrección.
 - Matriz de Paridad Entrelazada: Construye la matriz binaria bidimensional con cálculo automático de paridad horizontal (PH) y vertical (PV).
 # 3. Ejercicios Prácticos de la Guía

@@ -12,6 +12,8 @@ import {
   decodeHamming4,
   encodeHamming8,
   decodeHamming12,
+  encodeHamming16,
+  decodeHamming21,
   generateInterleavedMatrix,
   encodeASCIIAndEBCDIC,
   decodeAsciiInput,
@@ -35,12 +37,14 @@ export const SimulatorsModule: React.FC = () => {
   const [asciiDecodeInput, setAsciiDecodeInput] = useState<string>('55 54 4e 20 46 52 52 65 2e');
 
   // Hamming state
-  const [hammingMode, setHammingMode] = useState<'4bit' | '8bit'>('4bit');
+  const [hammingMode, setHammingMode] = useState<'4bit' | '8bit' | '16bit'>('4bit');
   const [hammingInfo4, setHammingInfo4] = useState<string>('1101');
   const [hammingRec4, setHammingRec4] = useState<string>('1101110');
 
   const [hammingInfo8, setHammingInfo8] = useState<string>('10111001');
   const [hammingRec12, setHammingRec12] = useState<string>('101110010011');
+  const [hammingInfo16, setHammingInfo16] = useState<string>('1011010010110101');
+  const [hammingRec21, setHammingRec21] = useState<string>(encodeHamming16('1011010010110101').message);
 
   // Interleaved text state
   const [interleavedText, setInterleavedText] = useState<string>('Dolar');
@@ -66,6 +70,8 @@ export const SimulatorsModule: React.FC = () => {
 
   const hammingEnc8 = encodeHamming8(hammingInfo8);
   const hammingDec12 = decodeHamming12(hammingRec12);
+  const hammingEnc16 = encodeHamming16(hammingInfo16);
+  const hammingDec21 = decodeHamming21(hammingRec21);
 
   const interleavedData = generateInterleavedMatrix(interleavedText);
 
@@ -77,7 +83,7 @@ export const SimulatorsModule: React.FC = () => {
           { id: 'bits', label: 'Cálculo de Bits (Log2)', icon: Calculator },
           { id: 'numeric', label: 'Códigos Numéricos (Cod/Dec)', icon: Binary },
           { id: 'ebcdic', label: 'ASCII & EBCDIC (Cod/Dec)', icon: Cpu },
-          { id: 'hamming', label: 'Código de Hamming (4 y 8 bits)', icon: ShieldCheck },
+          { id: 'hamming', label: 'Código de Hamming (4, 8 y 16 bits)', icon: ShieldCheck },
           { id: 'interleaved', label: 'Paridad Entrelazada', icon: Grid },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -320,17 +326,17 @@ export const SimulatorsModule: React.FC = () => {
         </div>
       )}
 
-      {/* Simulator 4: Hamming Code (4-bit & 8-bit) */}
+      {/* Simulator 4: Hamming Code */}
       {activeSim === 'hamming' && (
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <h2 className="text-xl font-bold text-slate-900">Simulador de Código de Hamming (4 bits y 8 bits / Byte)</h2>
+              <h2 className="text-xl font-bold text-slate-900">Simulador de Código de Hamming (4, 8 y 16 bits)</h2>
               <p className="text-sm text-slate-500 mt-1">
-                Según Nota IV de la guía UTN: Para un byte (8 bits) de información corresponde un mensaje de 12 bits con 4 bits de paridad ($p=4$).
+                Codifica bloques de 4, 8 o 16 bits; el bloque de 16 bits usa 5 bits de paridad y genera una palabra Hamming de 21 bits.
               </p>
             </div>
-            <div className="flex bg-slate-100 p-1 rounded-xl">
+            <div className="flex flex-wrap bg-slate-100 p-1 rounded-xl gap-1">
               <button
                 onClick={() => setHammingMode('4bit')}
                 className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
@@ -346,6 +352,14 @@ export const SimulatorsModule: React.FC = () => {
                 }`}
               >
                 Hamming Byte (8 bits info ➔ 12 bits)
+              </button>
+              <button
+                onClick={() => setHammingMode('16bit')}
+                className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+                  hammingMode === '16bit' ? 'bg-blue-600 text-white shadow' : 'text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Hamming (16 bits info ➔ 21 bits)
               </button>
             </div>
           </div>
@@ -402,7 +416,7 @@ export const SimulatorsModule: React.FC = () => {
                 </div>
               </div>
             </div>
-          ) : (
+          ) : hammingMode === '8bit' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
                 <h3 className="font-bold text-slate-900">Codificación de Byte (8 bits de info)</h3>
@@ -451,6 +465,55 @@ export const SimulatorsModule: React.FC = () => {
                 }`}>
                   {hammingDec12.isCorrect ? <CheckCircle2 className="w-5 h-5 text-emerald-600" /> : <AlertTriangle className="w-5 h-5 text-amber-600" />}
                   <span className="font-bold text-sm">Corregido: <span className="font-mono">{hammingDec12.correctedMessage}</span></span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                <h3 className="font-bold text-slate-900">Codificación (16 bits de información)</h3>
+                <label className="block text-xs font-semibold text-slate-600">Bits de información (16 bits):</label>
+                <input
+                  type="text"
+                  maxLength={16}
+                  value={hammingInfo16}
+                  onChange={(e) => {
+                    const val = e.target.value.replace(/[^01]/g, '');
+                    setHammingInfo16(val);
+                    if (val.length === 16) setHammingRec21(encodeHamming16(val).message);
+                  }}
+                  className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl font-mono text-lg text-slate-900"
+                />
+                <div className="text-xs text-slate-600 space-y-1 bg-white p-3 rounded-xl border border-slate-200">
+                  {hammingEnc16.steps.map((st, i) => (
+                    <div key={i}>• {st}</div>
+                  ))}
+                </div>
+                <div className="font-bold text-blue-600 text-sm">
+                  Mensaje Hamming (21 bits): <span className="font-mono text-base break-all">{hammingEnc16.message}</span>
+                </div>
+              </div>
+
+              <div className="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                <h3 className="font-bold text-slate-900">Decodificación y corrección (21 bits)</h3>
+                <label className="block text-xs font-semibold text-slate-600">Mensaje recibido:</label>
+                <input
+                  type="text"
+                  maxLength={21}
+                  value={hammingRec21}
+                  onChange={(e) => setHammingRec21(e.target.value.replace(/[^01]/g, ''))}
+                  className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl font-mono text-lg text-slate-900"
+                />
+                <div className="text-xs text-slate-600 space-y-1 bg-white p-3 rounded-xl border border-slate-200">
+                  {hammingDec21.steps.map((st, i) => (
+                    <div key={i}>• {st}</div>
+                  ))}
+                </div>
+                <div className={`p-3 rounded-xl border flex items-center space-x-2 ${
+                  hammingDec21.isCorrect ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'
+                }`}>
+                  {hammingDec21.isCorrect ? <CheckCircle2 className="w-5 h-5 text-emerald-600" /> : <AlertTriangle className="w-5 h-5 text-amber-600" />}
+                  <span className="font-bold text-sm">Mensaje corregido: <span className="font-mono break-all">{hammingDec21.correctedMessage}</span></span>
                 </div>
               </div>
             </div>

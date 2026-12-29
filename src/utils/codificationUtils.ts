@@ -388,6 +388,88 @@ export function decodeHamming12(receivedStr: string): {
   return { correctedMessage: correctedClean, errorPosition: errorPos, c3, c2, c1, c0, isCorrect, steps };
 }
 
+// Hamming Code encoder for 16 bits of info (i=16, p=5 -> n=21)
+export function encodeHamming16(infoBitsStr: string): {
+  message: string;
+  parityBits: number[];
+  steps: string[];
+} {
+  const bits = infoBitsStr.replace(/[^01]/g, '').padStart(16, '1011010010110101').slice(-16);
+  const codeword = Array<number>(22).fill(0);
+  let dataIndex = bits.length - 1;
+
+  for (let position = 1; position <= 21; position++) {
+    if ((position & (position - 1)) !== 0) {
+      codeword[position] = Number(bits[dataIndex]);
+      dataIndex--;
+    }
+  }
+
+  const parityBits: number[] = [];
+  for (let parityPosition = 1; parityPosition <= 16; parityPosition *= 2) {
+    let parity = 0;
+    for (let position = 1; position <= 21; position++) {
+      if ((position & parityPosition) !== 0 && position !== parityPosition) {
+        parity ^= codeword[position];
+      }
+    }
+    codeword[parityPosition] = parity;
+    parityBits.push(parity);
+  }
+
+  const message = codeword.slice(1).reverse().join('');
+  const steps = [
+    `Bits de información (16 bits): ${bits}`,
+    ...parityBits.map((bit, index) => `Bit de paridad p${index} (posición ${2 ** index}): ${bit}`),
+    `Se agregan 5 bits de paridad a las 16 posiciones de información.`,
+    `Mensaje Hamming (posiciones 21 a 1): ${message}`,
+  ];
+
+  return { message, parityBits, steps };
+}
+
+// Hamming Decoder for a 21-bit message
+export function decodeHamming21(receivedStr: string): {
+  correctedMessage: string;
+  errorPosition: number;
+  syndromeBits: number[];
+  isCorrect: boolean;
+  steps: string[];
+} {
+  const clean = receivedStr.replace(/[^01]/g, '').padStart(21, '0').slice(-21);
+  const codeword = [0, ...clean.split('').reverse().map(Number)];
+  const syndromeBits: number[] = [];
+
+  for (let parityPosition = 1; parityPosition <= 16; parityPosition *= 2) {
+    let parity = 0;
+    for (let position = 1; position <= 21; position++) {
+      if ((position & parityPosition) !== 0) {
+        parity ^= codeword[position];
+      }
+    }
+    syndromeBits.push(parity);
+  }
+
+  const errorPosition = syndromeBits.reduce((position, bit, index) => position + bit * (2 ** index), 0);
+  const isCorrect = errorPosition === 0;
+  const corrected = clean.split('').map(Number);
+  if (errorPosition >= 1 && errorPosition <= 21) {
+    corrected[21 - errorPosition] ^= 1;
+  }
+  const correctedMessage = corrected.join('');
+  const steps = [
+    `Mensaje recibido (21 bits): ${clean}`,
+    `Síndrome (c4 c3 c2 c1 c0): ${[...syndromeBits].reverse().join('')}`,
+    isCorrect
+      ? 'Todos los bits de control son 0. No se detectaron errores.'
+      : errorPosition <= 21
+        ? `Error detectado en la posición ${errorPosition}; se invierte ese bit.`
+        : `Síndrome ${errorPosition} fuera del rango de posiciones 1 a 21; no se puede corregir.`,
+  ];
+
+  return { correctedMessage, errorPosition, syndromeBits, isCorrect, steps };
+}
+
 // Interleaved Parity Matrix Generator (Paridad Entrelazada)
 export function generateInterleavedMatrix(text: string): {
   matrix: number[][];
